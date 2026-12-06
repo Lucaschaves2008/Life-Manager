@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import { toast } from "sonner";
 import { Check, Flame, Target, UtensilsCrossed } from "lucide-react";
 import type { Conquista, ConquistaTipo } from "@/lib/conquistas";
@@ -74,13 +74,9 @@ export function ConquistasWatcher({
   conquistas: Conquista[];
   habilitado: boolean;
 }) {
-  // guarda o valor mais recente sem re-disparar o efeito por identidade do array
-  const ref = useRef(conquistas);
-  ref.current = conquistas;
-
   useEffect(() => {
     if (!habilitado) return;
-    for (const c of ref.current) mostrarConquista(c);
+    for (const c of conquistas) mostrarConquista(c);
   }, [habilitado, conquistas]);
 
   return null;

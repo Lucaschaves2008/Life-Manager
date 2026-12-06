@@ -68,7 +68,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
                 </span>
               ) : (
                 <span className="ml-2 text-mist">
-                  · {Math.max(1, Math.ceil((new Date(desafio.fimEm).getTime() - Date.now()) / 86_400_000))}d restantes
+                  · {diasRestantes(desafio.fimEm)}d restantes
                 </span>
               )}
             </p>
@@ -103,4 +103,9 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
       />
     </div>
   );
+}
+
+// Fora do componente: Date.now() no corpo do render quebra a regra de pureza.
+function diasRestantes(fim: string | Date) {
+  return Math.max(1, Math.ceil((new Date(fim).getTime() - Date.now()) / 86_400_000));
 }

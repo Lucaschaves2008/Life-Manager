@@ -57,7 +57,7 @@ export function TransferenciaEntreContasModal({
       for (const [key, items] of Object.entries(resultado)) {
         const tipo = tipoMap[key as keyof typeof tipoMap];
         todos.push(
-          ...items.map((item: any) => ({
+          ...items.map((item) => ({
             ...item,
             tipo,
           }))
@@ -120,8 +120,8 @@ export function TransferenciaEntreContasModal({
           {/* Tipo de recurso */}
           <div className="space-y-2">
             <label className="text-sm font-medium">Tipo de Recurso</label>
-            <Select value={recursoTipo} onValueChange={(v: any) => {
-              setRecursoTipo(v);
+            <Select value={recursoTipo} onValueChange={(v) => {
+              setRecursoTipo(v as typeof recursoTipo);
               setRecursoId("");
             }}>
               <SelectTrigger>

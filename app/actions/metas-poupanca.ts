@@ -261,15 +261,15 @@ export async function removerContribuicao(contribuicaoId: string) {
   if (!meta) throw new Error('Meta não encontrada')
 
   // Remove transações/movimentos criados
-  if ((contribuicao as any).transactionId) {
+  if (contribuicao.transactionId) {
     await db.transaction.delete({
-      where: { id: (contribuicao as any).transactionId },
+      where: { id: contribuicao.transactionId },
     })
   }
 
-  if ((contribuicao as any).assetMovementId) {
+  if (contribuicao.assetMovementId) {
     await db.assetMovement.delete({
-      where: { id: (contribuicao as any).assetMovementId },
+      where: { id: contribuicao.assetMovementId },
     })
   }
 

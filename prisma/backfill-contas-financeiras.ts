@@ -21,6 +21,8 @@ const TABELAS = [
 async function main() {
   const userIds = new Set<string>();
   for (const tabela of TABELAS) {
+    // delegates do Prisma não têm tipo comum; script de migração única
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const linhas = await (db[tabela] as any).findMany({
       where: { contaFinanceiraId: null },
       select: { userId: true },
@@ -42,6 +44,7 @@ async function main() {
     }
 
     for (const tabela of TABELAS) {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const { count } = await (db[tabela] as any).updateMany({
         where: { userId, contaFinanceiraId: null },
         data: { contaFinanceiraId: pessoal.id },

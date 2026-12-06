@@ -7,5 +7,12 @@ import nextTs from "eslint-config-next/typescript";
 export default defineConfig([
   ...nextVitals,
   ...nextTs,
+  {
+    rules: {
+      // Aviso, não erro: os usos atuais são padrões válidos (flag de montagem p/
+      // portal/SSR, matchMedia/localStorage no mount, reset quando a prop muda).
+      "react-hooks/set-state-in-effect": "warn",
+    },
+  },
   globalIgnores(["node_modules/**", ".next/**", "out/**", "build/**", "next-env.d.ts"]),
 ]);

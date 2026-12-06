@@ -7,10 +7,6 @@ import { NotificacoesBell } from "@/components/shell/notificacoes-bell";
  */
 export async function NotificacoesBellServer({ userId }: { userId: string }) {
   // Falha na query não pode derrubar o layout inteiro — degrada para sino vazio.
-  try {
-    const notificacoes = await revisoesPendentes(userId);
-    return <NotificacoesBell notificacoes={notificacoes} />;
-  } catch {
-    return <NotificacoesBell notificacoes={[]} />;
-  }
+  const notificacoes = await revisoesPendentes(userId).catch(() => []);
+  return <NotificacoesBell notificacoes={notificacoes} />;
 }

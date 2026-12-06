@@ -108,8 +108,8 @@ export function MetasPoupancaClient({
 
       setNovaMetaForm({ nome: '', emoji: '💰', descricao: '', valorAlvo: '' })
       setSheetOpen(false)
-    } catch (err: any) {
-      setErro(err.message || 'Erro ao criar meta')
+    } catch (err) {
+      setErro((err as Error).message || 'Erro ao criar meta')
     } finally {
       setLoading(false)
     }
@@ -124,7 +124,7 @@ export function MetasPoupancaClient({
       await adicionarContribuicao({
         metaPoupancaId: metaSelecionada.id,
         valor: parseFloat(contribuicaoForm.valor),
-        fonte: contribuicaoForm.fonte as any,
+        fonte: contribuicaoForm.fonte as Parameters<typeof adicionarContribuicao>[0]['fonte'],
         fonteId: contribuicaoForm.fonteId || undefined,
         descricao: contribuicaoForm.descricao,
       })
@@ -140,8 +140,8 @@ export function MetasPoupancaClient({
       setMetas(metas.map((m) => (m.id === metaSelecionada.id ? metaAtualizada : m)))
       setMetaSelecionada(metaAtualizada)
       setContribuicaoForm({ valor: '', fonte: 'manual', fonteId: '', descricao: '' })
-    } catch (err: any) {
-      setErro(err.message || 'Erro ao adicionar contribuição')
+    } catch (err) {
+      setErro((err as Error).message || 'Erro ao adicionar contribuição')
     } finally {
       setLoading(false)
     }
@@ -157,8 +157,8 @@ export function MetasPoupancaClient({
       setMetas(metas.filter((m) => m.id !== metaId))
       setSheetOpen(false)
       setMetaSelecionada(null)
-    } catch (err: any) {
-      setErro(err.message || 'Erro ao remover meta')
+    } catch (err) {
+      setErro((err as Error).message || 'Erro ao remover meta')
     } finally {
       setLoading(false)
     }
@@ -188,8 +188,8 @@ export function MetasPoupancaClient({
           setMetaSelecionada(metaAtualizada)
         }
       }
-    } catch (err: any) {
-      setErro(err.message || 'Erro ao remover contribuição')
+    } catch (err) {
+      setErro((err as Error).message || 'Erro ao remover contribuição')
     } finally {
       setLoading(false)
     }

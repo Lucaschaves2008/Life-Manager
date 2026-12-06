@@ -1,5 +1,5 @@
 import "server-only";
-const { revalidatePath: nextRevalidatePath, updateTag: nextUpdateTag } = require("next/cache");
+import { revalidatePath as nextRevalidatePath, updateTag as nextUpdateTag } from "next/cache";
 
 export function revalidatePath(path: string) {
   return nextRevalidatePath(path);
