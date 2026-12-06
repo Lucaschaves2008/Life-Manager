@@ -17,7 +17,8 @@
     "db:seed": "tsx prisma/seed.ts",
     "db:seed:alimentos": "tsx prisma/seed-alimentos-catalogo.ts",
     "db:reset": "echo '⛔ db:reset APAGA o banco remoto inteiro. Se tiver certeza, use: npm run db:reset:confirmo' && exit 1",
-    "db:reset:confirmo": "prisma db push --force-reset && tsx prisma/seed.ts"
+    "db:reset:confirmo": "prisma db push --force-reset && tsx prisma/seed.ts",
+    "e2e": "node --env-file-if-exists=.env.local testes-e2e/rodar.mjs"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"
@@ -59,6 +60,7 @@
     "concurrently": "^10.0.3",
     "eslint": "10.8.0",
     "eslint-config-next": "16.4.3",
+    "playwright": "^1.65.2",
     "prisma": "^6.19.3",
     "tailwindcss": "^4",
     "tsx": "^4.23.1",
